@@ -2,18 +2,17 @@
 name: wallpaper-spec
 description: Create or review multi-device wallpapers and three matching showcase images. Enforce delivery dimensions, native-resolution provenance, aspect-preserving high-quality upscaling, visual quality acceptance, and showcase layouts without imposing an artistic style.
 metadata:
-  version: "3.2"
+  version: "3.3"
 ---
 
-# Wallpaper Spec v3.2
+# Wallpaper Spec v3.3
 
 Chinese translation: [SKILL.zh-CN.md](SKILL.zh-CN.md). Both versions define the same requirements; use the language appropriate to the user.
 
 ## Scope
 
-Govern dimensions, device adaptation, image quality, and showcase composition only. The user chooses subject, palette, brushwork, lighting, depth of field, and artistic style. Do not make the reference garden, pink clock, or branding mandatory. Honor requests for a subset; a complete set contains eight images: five device wallpapers and three showcases. Do not include avatars or an AVATAR showcase.
+Govern dimensions, device adaptation, image quality, and showcase composition only. The user chooses subject, palette, brushwork, lighting, depth of field, and artistic style. Do not make the reference garden, pink clock, or branding mandatory. Honor requests for a subset; a complete set contains eight images: five device wallpapers and three showcases. Do not deliver a separate avatar.
 
-Retain the cover, PHONE, and MAC/IPAD layouts documented in the v2 conversation, with mandatory quality requirements. The original v2 SKILL.md/ZIP was unavailable; do not claim verbatim preservation of unread content.
 
 ## 1. Final delivery dimensions
 
@@ -26,7 +25,8 @@ All dimensions are width × height in pixels. Use the default HD column unless t
 | iPad landscape | Approximately 4:3 | 2732 × 2048 | 4096 × 3072 | 1 |
 | Desktop / Mac | 16:9 | 2560 × 1440 | 3840 × 2160 | 1 |
 | Apple Watch | 205:251, approximately 4:5 | 410 × 502 | 820 × 1004 | 1 |
-| Social showcase | 3:4 | 1080 × 1440 | 1440 × 1920 | 3 |
+| Showcase 1 · Portrait iPad | Approximately 3:4 | 2048 × 2732 | 3072 × 4096 | 1 |
+| Showcases 2 and 3 · Paired phones and Moments | 3:4 | 1080 × 1440 | 1440 × 1920 | 2 |
 
 Exact pixel dimensions take precedence over approximate ratios. Never stretch to fit a rounded ratio. Adapt to user-specified devices or dimensions and record the override. Changing DPI/PPI metadata does not add image detail.
 
@@ -74,38 +74,30 @@ Inspect the actual exported files, not only thumbnails. Report dimension validat
 
 Repair or replace the source and recheck affected outputs. If tools, real source files, or 100% inspection are unavailable, explicitly mark the result “not inspected / failed” with a reason. Deliver it only as a preview or pending file, never as completed HD delivery. Do not substitute minimum dimensions without the user's explicit choice.
 
-## 5. Three showcases
+## 5. Three showcases in delivery order
 
-Keep this order. All three posters are portrait 3:4, composed directly at 1440 × 1920 by default. Do not enlarge a finished low-resolution poster. Only the internal screen in image 3 is landscape; the poster remains portrait.
+Compose at final size. The numbers below identify outputs. Use the examples only for layout. Crop accepted wallpapers from the same series proportionally and reflow UI at the target size. Ignore screenshot borders, viewer controls, watermarks and original credits. Do not copy the sample subject, palette or time. Add attribution only if the user supplies a brand.
 
-| No. | Type | Required structure |
-| --- | --- | --- |
-| 1 | Full-screen lock-screen cover | Edge-to-edge wallpaper with oversized slender clock, date, and status bar; no phone frame or external blurred background |
-| 2 | PHONE | Centered portrait phone mockup; top black pill with white serif PHONE label; clock, date, status bar, and bottom shortcuts/home indicator inside the screen |
-| 3 | MAC/IPAD | Centered landscape-screen mockup within a portrait poster; matching MAC/IPAD label; landscape wallpaper with corresponding lock-screen treatment inside |
+### 01 · Portrait iPad lock screen — [reference 2](references/01-ipad.png)
 
-Default widths: phone mockup approximately 43% of canvas width; landscape mockup approximately 83%. Adjust reasonably for composition. Adapt the oversized slender clock's color to the wallpaper; pink is not mandatory. Use editable, controlled text layers for dates and clocks, not generated lettering. Add attribution only when the user supplies a brand name. Never copy reference branding or watermarks.
+Fill the canvas with the portrait iPad wallpaper, default 3072 × 4096 px. Omit device frames, pills, margins and outer blur. Put small status icons at top right. Center the date above an oversized slender clock about half the canvas width. Keep the subject visible below. Composite UI only on the showcase and deliver the clean iPad wallpaper separately.
 
-### Mandatory Gaussian-blurred backgrounds for images 2 and 3
+### 02 · Paired phones — [reference 1 layout](references/02-phone-pair.jpg) and [reference 2 lock screen](references/01-ipad.png)
 
-- Use the corresponding wallpaper from the current series: phone version for image 2, landscape version for image 3.
-- Duplicate it into a separate background layer, cover the canvas with uniform scaling, and apply Gaussian blur. Preserve its color atmosphere; a subtle light/dark overlay is allowed when needed.
-- Default blur radius is 45–70 px at 1080 px canvas width, approximately 60–93 px at 1440 px width. Scale with canvas width. Record the tool's radius/sigma convention and adjust visually across implementations.
-- Extend or mirror edges before blur to prevent transparent/black fringes. Never replace the outer background with white, light gray, a solid color, or paper texture.
-- Blur the background layer only. Keep mockup screens, labels, and UI text clear. Never blur the fully composited poster.
-- Do not add this external background blur to image 1. Intentional depth of field or soft focus within the artwork remains allowed.
+Center two equal rounded portrait screens side by side on one portrait poster. Align tops and bottoms, use soft shadows and omit heavy frames, top labels and hardware details. Each screen spans about 41% of canvas width with a 3% gap. Preserve the phone aspect ratio.
 
-Prefer programmatic or design-tool composition using accepted wallpaper files directly. Do not regenerate complete showcases with AI in ways that change the wallpaper. Fit internal images to visible screens with uniform scaling and cropping, never stretching. Follow the current tools' image-editing restrictions.
+- Left screen: use the phone wallpaper and adapt the date and slender clock from showcase 1 to phone width. The clock spans about 80% of the screen.
+- Right screen: show a clean matching home-screen wallpaper. If only one image exists, reuse the same clean original. Omit date, clock, icons, controls and text. Count the pair as one showcase.
 
-### Reference boundaries
+### 03 · WeChat Moments cover — [reference 3](references/03-moments.png)
 
-Inspect these bundled screenshots for layout:
+Center a black pill with white serif text at the top, default MOMENTS. Center a rounded card about 67% of canvas width. Place a nearly square cover above a white activity strip with “今天” and a camera icon at left. Use a matching Moments cover if supplied, otherwise crop an accepted wallpaper around its subject. A small square crop of the cover may overlap the lower-right edge at the strip as a UI placeholder. Do not create or deliver a separate avatar. Omit device mockups and clocks.
 
-- [Image 1: Cover](references/01-cover.webp)
-- [Image 2: PHONE](references/02-phone.webp)
-- [Image 3: MAC/IPAD](references/03-mac-ipad.webp)
+### Composition and acceptance
 
-The original screenshots retain top/bottom black bars and viewer controls: ignore them and never reproduce them. The Gaussian-background rule overrides their white/light-gray outer backgrounds. Their particular artwork and branding are not mandatory. They are not high-resolution wallpaper masters.
+For showcases 2 and 3, duplicate the phone wallpaper and Moments cover respectively as separate outer backgrounds. Scale uniformly to cover, extend or mirror edges, then apply Gaussian blur. Preserve the palette with an optional subtle tonal overlay. Disregard the flat gray or white outer backgrounds in the examples. Use a default radius of 45–70 px at 1080 px width or about 60–93 px at 1440 px, scaling proportionally. Record the tool's radius or sigma convention. Keep both phone screens, card, white strip and lettering sharp.
+
+Prefer layered programmatic or design-tool composition with controlled type and adaptive clock colors. Verify sequence, date and clock readability, aligned phones, clean right screen, card layering and blur boundaries. Never blur the entire poster or regenerate accepted artwork to make a mockup.
 
 ## 6. Delivery and quality record
 

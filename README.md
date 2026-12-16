@@ -1,11 +1,11 @@
 # Wallpaper Spec / 壁纸规范
 
-Bilingual wallpaper production skill, v3.2. / 双语壁纸规范技能 v3.2。
+Bilingual wallpaper production skill, v3.3. / 双语壁纸规范技能 v3.3。
 
 - [English skill](SKILL.md)
 - [中文规范](SKILL.zh-CN.md)
-- Five device wallpapers + three showcases; no avatars.
-- 5 张设备壁纸 + 3 张展示图，不包含头像。
+- Five device wallpapers + three showcases; portrait iPad lock screen, paired phones and WeChat Moments.
+- 5 张设备壁纸 + 3 张展示图，依次为 iPad 竖屏锁屏、手机双屏和朋友圈封面。
 - Native-resolution provenance, aspect-preserving upscaling, quality acceptance, and Gaussian-blurred showcase backgrounds.
 
 ## Install / 安装
